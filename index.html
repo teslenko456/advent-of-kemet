@@ -515,16 +515,12 @@ const dayContent = {
   1: {
     image: "1100368C-D132-44CA-8387-014AB5A3B3A1.png",
     quote: "Неферут, ты хорошо вела себя в этом году?)"
+  },
+  2: {
+    image: "635745E6-53F5-4CB6-8D1A-73231FDBB6CB.png",
+    quote: "Присаживайся, расскажи мне стихотворение)"
   }
-};let selectedDay=1;
-
-for(let i=1;i<=24;i++){
- const tile=document.createElement("div");
- tile.className="day locked";
- tile.innerHTML=`<div class="number">${i}</div><div class="lock">🔒</div>`;
- tile.onclick=()=>openDay(i);
- calendar.appendChild(tile);
-}
+};
 
 const launchDate = new Date(2026, 11, 5);
 
