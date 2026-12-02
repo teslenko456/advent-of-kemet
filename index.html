@@ -511,7 +511,12 @@ const today=new Date();
 const year=2026;
 const creator=new URLSearchParams(location.search).get("creator")==="1";
 
-let selectedDay=1;
+const dayContent = {
+  1: {
+    image: "1100368C-D132-44CA-8387-014AB5A3B3A1.png",
+    quote: "Неферут, ты хорошо вела себя в этом году?)"
+  }
+};let selectedDay=1;
 
 for(let i=1;i<=24;i++){
  const tile=document.createElement("div");
@@ -557,7 +562,11 @@ function enter(){
  giftBox.classList.remove("hidden");
 
  document.getElementById("giftTitle").textContent="Тайна "+selectedDay;
- document.getElementById("quote").textContent="Цитата появится здесь...";
+const content = dayContent[selectedDay] || {};
+document.getElementById("quote").textContent = content.quote || "";
+document.getElementById("art").innerHTML = content.image
+  ? `<img src="${content.image}" style="width:100%;height:auto;border-radius:12px;">`
+  : "✧ Здесь появится арт ✧";
 
  modal.classList.remove("reveal");
  void modal.offsetWidth;
